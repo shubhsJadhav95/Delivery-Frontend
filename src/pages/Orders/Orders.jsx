@@ -8,10 +8,12 @@ const Orders = () => {
 
   const navigate = useNavigate();
   const token = localStorage.getItem("token");
+  const [showLoginButton, setShowLoginButton] = useState(false);
 
   const [orders, setOrders] = useState([]);
   const [loading, setLoading] = useState(false);
   const [expandedOrder, setExpandedOrder] = useState(null);
+  const [initialExpanded, setInitialExpanded] = useState(false);
   const [updatingOrderId, setUpdatingOrderId] = useState(null);
   const [filterStatus, setFilterStatus] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
@@ -113,8 +115,29 @@ const Orders = () => {
       navigate("/login");
       return;
     }
+    setShowLoginButton(true);
     fetchOrders();
   }, [token, fetchOrders, navigate]);
+
+  // Handle login/logout
+  const handleAuthAction = () => {
+    if (token) {
+      localStorage.removeItem("token");
+      toast.success("Logged out successfully");
+      navigate("/login");
+    } else {
+      navigate("/login");
+    }
+  };
+
+  // Handle order card click
+  const handleOrderClick = (orderId) => {
+    if (expandedOrder === orderId) {
+      setExpandedOrder(null); // Collapse if already expanded
+    } else {
+      setExpandedOrder(orderId); // Expand if not expanded
+    }
+  };
 
   // Filter orders based on status and search
   const filteredOrders = orders.filter((order) => {
@@ -197,13 +220,23 @@ const Orders = () => {
             <h1 className="admin-title">📦 Order Management</h1>
             <p className="admin-subtitle">Manage and track all customer orders</p>
           </div>
-          <button
-            className="btn-refresh-main"
-            onClick={fetchOrders}
-            disabled={loading}
-          >
-            {loading ? "Loading..." : "↻ Refresh All Orders"}
-          </button>
+          <div className="header-actions">
+            {showLoginButton && (
+              <button
+                className="auth-btn"
+                onClick={handleAuthAction}
+              >
+                {token ? "🚪 Logout" : "🔐 Login"}
+              </button>
+            )}
+            <button
+              className="btn-refresh-main"
+              onClick={fetchOrders}
+              disabled={loading}
+            >
+              {loading ? "Loading..." : "↻ Refresh All Orders"}
+            </button>
+          </div>
         </div>
 
         {/* Statistics Cards */}
@@ -293,20 +326,12 @@ const Orders = () => {
                 {/* Card Header */}
                 <div
                   className="order-card-header"
-                  onClick={() => setExpandedOrder(expandedOrder === order.id ? null : order.id)}
+                  onClick={() => handleOrderClick(order.id)}
                 >
                   <div className="order-id-section">
                     <div className="order-number">Order #{order.id}</div>
                     <div className="order-meta">
-                      <span className="order-date">
-                        {new Date(order.createdAt).toLocaleDateString('en-IN', {
-                          year: 'numeric',
-                          month: 'short',
-                          day: 'numeric',
-                          hour: '2-digit',
-                          minute: '2-digit'
-                        })}
-                      </span>
+                      <span className="order-amount">₹{order.amount?.toFixed(2) || "0.00"}</span>
                       <span className="order-phone">📞 {order.phoneNumber}</span>
                     </div>
                   </div>

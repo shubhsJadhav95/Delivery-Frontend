@@ -144,6 +144,36 @@ body {
   font-weight: 400;
 }
 
+.header-actions {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.auth-btn {
+  background: rgba(255, 255, 255, 0.15);
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  color: white;
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-radius: var(--radius-lg);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  backdrop-filter: blur(10px);
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  white-space: nowrap;
+}
+
+.auth-btn:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
 .btn-refresh-main {
   background: rgba(255, 255, 255, 0.2);
   border: 2px solid rgba(255, 255, 255, 0.3);
@@ -449,6 +479,15 @@ body {
   color: var(--gray-500);
 }
 
+.order-amount {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xs);
+  font-weight: 600;
+  color: var(--success);
+  font-size: 0.9rem;
+}
+
 .order-date {
   display: flex;
   align-items: center;
@@ -527,11 +566,14 @@ body {
   padding: var(--spacing-lg);
   max-height: 0;
   overflow: hidden;
-  transition: max-height var(--transition-slow) ease;
+  transition: max-height var(--transition-slow) ease, padding var(--transition-slow) ease;
+  opacity: 0;
 }
 
 .order-card.expanded .order-card-content {
   max-height: 2000px;
+  opacity: 1;
+  padding: var(--spacing-lg);
 }
 
 /* ==================== SUMMARY ROW ==================== */
